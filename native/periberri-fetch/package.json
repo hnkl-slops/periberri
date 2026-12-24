@@ -1,0 +1,130 @@
+{
+  "name": "@periberri/fetch-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./perry/index.ts"
+  },
+  "perry": {
+    "nativeLibrary": {
+      "abiVersion": "0.5",
+      "functions": [
+        {
+          "name": "periberri_http_send",
+          "params": [
+            "buffer+len",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_http_write",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_http_end_body",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_http_head",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_http_read",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_http_failure",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_http_close",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_ws_connect",
+          "params": [
+            "buffer+len",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_ws_next_event",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_ws_send",
+          "params": [
+            "u32",
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_ws_close",
+          "params": [
+            "u32",
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "void"
+        }
+      ],
+      "targets": {
+        "macos": {
+          "crate": "perry",
+          "lib": "libperiberri_fetch_perry.a",
+          "cargo_features": []
+        },
+        "ios": {
+          "crate": "perry",
+          "lib": "libperiberri_fetch_perry.a",
+          "cargo_features": []
+        },
+        "windows": {
+          "crate": "perry",
+          "lib": "periberri_fetch_perry.lib",
+          "cargo_features": [],
+          "libs": [
+            "ws2_32",
+            "bcrypt"
+          ]
+        },
+        "linux": {
+          "crate": "perry",
+          "lib": "libperiberri_fetch_perry.a",
+          "cargo_features": []
+        }
+      }
+    }
+  }
+}

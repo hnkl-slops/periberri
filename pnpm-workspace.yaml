@@ -1,0 +1,6 @@
+packages:
+  - "pkgs/*"
+  - "examples/*"
+allowBuilds:
+  esbuild: true
+  workerd: false

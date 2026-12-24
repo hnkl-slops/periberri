@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.periberri/
+.periberri-studio/
+*.tsbuildinfo
+.DS_Store
+
+# Native build outputs written next to a project
+examples/*/periberri-example-*
+
+# Local state of wrangler
+.wrangler/
+
+# Archive that packEngine.mjs makes for the Studio's installers
+pkgs/app/src-tauri/engine/

@@ -1,0 +1,12 @@
+[package]
+name = "periberri-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine native filesystem, .pak archive reader/builder, ChaCha20 cipher, and atomic save I/O"
+
+[lib]
+name = "periberri_fs"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]

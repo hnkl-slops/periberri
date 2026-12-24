@@ -1,0 +1,18 @@
+{
+  "name": "@periberri/gui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jsx-runtime": "./src/jsx-runtime.ts",
+    "./jsx-dev-runtime": "./src/jsx-runtime.ts"
+  },
+  "dependencies": {
+    "@periberri/asset": "workspace:*",
+    "@periberri/core": "workspace:*",
+    "@periberri/hal": "workspace:*",
+    "@periberri/render": "workspace:*",
+    "yoga-layout": "3.2.1"
+  }
+}

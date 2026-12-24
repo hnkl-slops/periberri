@@ -1,0 +1,97 @@
+{
+  "name": "@periberri/gui-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./perry/index.ts"
+  },
+  "perry": {
+    "nativeLibrary": {
+      "abiVersion": "0.5",
+      "functions": [
+        {
+          "name": "periberri_gui_layout",
+          "params": [
+            "buffer+len",
+            "u32",
+            "f64",
+            "f64",
+            "buffer+len",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gui_text_measure",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "f64"
+        },
+        {
+          "name": "periberri_gui_text_rasterize",
+          "params": [
+            "buffer+len",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gui_text_bitmap",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gui_add_font",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        }
+      ],
+      "targets": {
+        "macos": {
+          "crate": "perry",
+          "lib": "libperiberri_gui_perry.a",
+          "cargo_features": [],
+          "libs": [
+            "c++"
+          ],
+          "frameworks": [
+            "CoreFoundation",
+            "CoreText",
+            "Foundation"
+          ]
+        },
+        "ios": {
+          "crate": "perry",
+          "lib": "libperiberri_gui_perry.a",
+          "cargo_features": [],
+          "libs": [
+            "c++"
+          ],
+          "frameworks": [
+            "CoreFoundation",
+            "Foundation"
+          ]
+        },
+        "windows": {
+          "crate": "perry",
+          "lib": "periberri_gui_perry.lib",
+          "cargo_features": []
+        },
+        "linux": {
+          "crate": "perry",
+          "lib": "libperiberri_gui_perry.a",
+          "cargo_features": [],
+          "libs": [
+            "stdc++"
+          ]
+        }
+      }
+    }
+  }
+}

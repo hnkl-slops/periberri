@@ -1,0 +1,20 @@
+@layer base {
+  /* Monaco sizes its parts without padding and border. The reset of Tailwind makes them too narrow. */
+  .monaco-editor,
+  .monaco-editor *,
+  .monaco-editor *::before,
+  .monaco-editor *::after {
+    box-sizing: content-box;
+  }
+}
+
+/* Its lists and widgets take the size of the text around them, and their rows are made for 13px. */
+.monaco-editor {
+  font-size: 13px;
+}
+
+/* The found lines are code, so they look like the editor. */
+.monaco-editor .ref-tree .referenceMatch {
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 12px;
+}

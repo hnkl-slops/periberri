@@ -1,0 +1,16 @@
+[package]
+name = "periberri-steam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine opt-in Steamworks PlatformService wrapper with Overlay, Achievements, Cloud Save, and Auth Tickets"
+
+[lib]
+name = "periberri_steam"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[features]
+default = []
+steamworks-sdk = []
+
+[dependencies]

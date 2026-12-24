@@ -1,0 +1,42 @@
+[package]
+name = "periberri-wgpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine WebGPU lifecycle, Steam Overlay pre-graphics hook state machine, command batching, and input ring buffer"
+
+[lib]
+name = "periberri_wgpu"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[features]
+default = []
+# Opens a real window and renders through wgpu. Used by PerryTS builds via `perry/`.
+wgpu-native = [
+  "dep:wgpu",
+  "dep:winit",
+  "dep:pollster",
+  "dep:serde_json",
+  "dep:objc2",
+  "dep:objc2-core-foundation",
+  "dep:objc2-foundation",
+  "dep:objc2-quartz-core",
+  "dep:objc2-ui-kit",
+]
+
+[dependencies]
+wgpu = { version = "30", optional = true, default-features = false, features = ["std", "wgsl", "metal", "vulkan", "dx12"] }
+pollster = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+winit = { version = "0.30", optional = true }
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-core-foundation = { version = "0.3", optional = true }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2-foundation = { version = "0.3", optional = true }
+objc2-quartz-core = { version = "0.3", optional = true }
+objc2-ui-kit = { version = "0.3", optional = true }

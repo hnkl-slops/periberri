@@ -1,0 +1,22 @@
+[package]
+name = "periberri-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine audio output for native games"
+
+[lib]
+name = "periberri_audio"
+
+[features]
+default = []
+# Opens the audio device of the system, mixes and decodes files. Used by PerryTS builds via `perry/`.
+audio-native = ["dep:audio_thread_priority", "dep:cpal", "dep:lewton", "dep:web-audio-api"]
+
+[dependencies]
+# The version that cpal uses on Windows and Linux.
+audio_thread_priority = { version = "0.35", default-features = false, optional = true }
+cpal = { version = "0.18", optional = true }
+lewton = { version = "0.10", optional = true }
+# Without its own output, which stops for good when the device goes away. `output.rs` plays what it mixes.
+web-audio-api = { version = "1.8", default-features = false, optional = true }

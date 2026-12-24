@@ -1,0 +1,20 @@
+{
+  "name": "@periberri/builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.21",
+    "@periberri/asset": "workspace:*",
+    "@periberri/core": "workspace:*",
+    "@periberri/dialogue": "workspace:*",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@babel/types": "7.29.20"
+  }
+}

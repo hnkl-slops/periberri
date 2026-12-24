@@ -1,0 +1,58 @@
+export {
+  ABS,
+  BRASS,
+  CONCRETE,
+  DSP_SAMPLE_RATE,
+  GLASS,
+  RUBBER,
+  SPEED_OF_SOUND,
+  STEEL,
+  WOOD,
+  applyEarlyReflections,
+  contactGain,
+  createMonoSignal,
+  createStereoBuffer,
+  evaluateAdsr,
+  friedlander,
+  hertzContact,
+  highpass,
+  lowpass,
+  mixSample,
+  placeStereo,
+  radiationGain,
+  rectangularPlateModes,
+  resonate,
+  secondsToSamples,
+  strike,
+  synthesizeSfx,
+  type AdsrEnvelope,
+  type Material,
+  type Mode,
+  type Reflection,
+  type SfxLayerSpec,
+  type SfxRecipe,
+  type StereoBuffer,
+} from './dsp.ts';
+
+export {
+  AudioMixer,
+  syncVoiceToActors,
+  type ActorLipSyncTableLike,
+  type AudioBusName,
+  type AudioClip,
+  type BgmPlayOptions,
+  type BgsPlayOptions,
+  type SePlayOptions,
+  type VoicePlayOptions,
+} from './mixer.ts';
+
+export type {
+  DistanceModel,
+  Muffling,
+  PlacedPlayOptions,
+  PlacedSound,
+  PlacedVoice,
+  PlacedVoices,
+} from './spatial.ts';
+
+export { decodeWav } from './wav.ts';

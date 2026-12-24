@@ -1,0 +1,12 @@
+[package]
+name = "periberri-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine dual-channel packet transport (ReliableOrdered + UnreliableUnordered), PLNT framing, loopback and UDP"
+
+[lib]
+name = "periberri_net"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]

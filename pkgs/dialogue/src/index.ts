@@ -1,0 +1,91 @@
+export {
+  BUILTIN_DIRECTIVES,
+  type ArgValue,
+  type ChoiceGroupNode,
+  type ChoiceItemNode,
+  type CueBlockNode,
+  type DirectiveArg,
+  type DirectiveNode,
+  type ExprNode,
+  type IfNode,
+  type PageBreakNode,
+  type ParallelNode,
+  type PbtalkDiagnostic,
+  type PbtalkDocument,
+  type ProcDefNode,
+  type ProcParam,
+  type SceneNode,
+  type SourceSpan,
+  type StatementNode,
+  type TransitionNode,
+  type UtteranceNode,
+} from './ast.ts';
+export {
+  codePointLength,
+  parseInlineMarkup,
+  sliceCodePoints,
+  type ColorSpan,
+  type CueTrigger,
+  type MarkupDiagnostic,
+  type ParsedMarkup,
+  type RubySpan,
+  type SpanRange,
+  type SpeedSpan,
+  type TextRun,
+  type TextTagArg,
+  type TextTagSpan,
+} from './markup.ts';
+export { checkScriptTextTags, checkTextTags, type TextTagDeclaration, type TextTagProblem } from './textTags.ts';
+export { parsePbtalk } from './parser.ts';
+// A module can only add to an interface of a package that exports it with a star.
+export * from './sceneNames.ts';
+export {
+  NO_SYM,
+  PBC_MAGIC,
+  PBC_VERSION,
+  PbcBinaryOp,
+  PbcOp,
+  PbcUnaryOp,
+  PbcValTag,
+  decodePbc,
+  encodePbc,
+  type DecodedPbc,
+  type PbcConstValue,
+  type PbcCueEntry,
+  type PbcEncodedArg,
+  type PbcImportEntry,
+  type PbcLineEntry,
+  type PbcProcEntry,
+  type PbcProcParamEntry,
+  type PbcSceneEntry,
+} from './bytecode.ts';
+export {
+  compilePbtalk,
+  computeStringId,
+  type CompilePbtalkOptions,
+  type CompilePbtalkResult,
+  type ExtractedLine,
+  type ProcImport,
+} from './compiler.ts';
+export { LocaleTexts, type LocaleMessage } from './localeTexts.ts';
+export { LOCALE_TABLE_MAGIC, LOCALE_TABLE_VERSION, decodeLocaleTable, encodeLocaleTable } from './localeTable.ts';
+export {
+  DialogueRunner,
+  type ActiveTween,
+  type ActiveUtterance,
+  type ActorStageState,
+  type ArgRuntimeValue,
+  type ChannelSnapshot,
+  type ChoiceOptionView,
+  type DialogueRunnerConfig,
+  type HostProcHandler,
+  type LocaleResolver,
+  type ResolvedDirective,
+  type RunnerChoicePrompt,
+  type RunnerEvent,
+  type RunnerInputEvents,
+  type RunnerStepResult,
+  type SkipMode,
+  type StageState,
+} from './runner.ts';
+export { bindScriptCalls } from './scriptCalls.ts';

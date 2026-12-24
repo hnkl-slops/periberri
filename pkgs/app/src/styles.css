@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--studio-canvas);
+    color: var(--studio-fg);
+    font-family:
+      "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--studio-scrollbar) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--studio-scrollbar);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--studio-scrollbar-hover);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-selected-row {
+  background-color: var(--studio-row-selected-bg);
+  box-shadow: var(--studio-row-selected-shadow);
+}
+
+/* Where files dragged from another program would go. */
+[data-drop-active] {
+  background-color: var(--studio-accent-soft);
+  outline: 1px solid var(--studio-accent);
+  outline-offset: -1px;
+}
+
+.studio-popover {
+  background-color: var(--studio-elevated);
+  box-shadow: var(--studio-popover-shadow);
+}

@@ -1,0 +1,30 @@
+[package]
+name = "periberri-studio"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "PeriBerri Studio Tauri v2 desktop application backend"
+
+[lib]
+name = "periberri_studio_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "periberri-studio"
+path = "src/main.rs"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:tauri-plugin-dialog", "dep:percent-encoding", "dep:notify"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+notify = { version = "8", optional = true }
+percent-encoding = { version = "2", optional = true }
+periberri-fs = { path = "../../../native/periberri-fs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [], optional = true }
+tauri-plugin-dialog = { version = "=2.8.4", optional = true }

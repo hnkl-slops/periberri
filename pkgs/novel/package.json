@@ -1,0 +1,17 @@
+{
+  "name": "@periberri/novel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@periberri/core": "workspace:*",
+    "@periberri/net": "workspace:*",
+    "@periberri/render": "workspace:*",
+    "@periberri/gui": "workspace:*",
+    "@periberri/dialogue": "workspace:*",
+    "@periberri/audio": "workspace:*"
+  }
+}

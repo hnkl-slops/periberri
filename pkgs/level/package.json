@@ -1,0 +1,13 @@
+{
+  "name": "@periberri/level",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@periberri/core": "workspace:*",
+    "@periberri/net": "workspace:*"
+  }
+}

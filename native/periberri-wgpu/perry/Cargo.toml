@@ -1,0 +1,16 @@
+# Static library that Perry links into a compiled game (see ../package.json).
+# It has its own workspace because Perry looks for the archive under this crate's `target/`.
+[package]
+name = "periberri-wgpu-perry"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+periberri-wgpu = { path = "..", features = ["wgpu-native"] }

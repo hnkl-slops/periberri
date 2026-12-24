@@ -1,0 +1,23 @@
+{
+  "name": "@periberri/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./store": "./src/store.ts",
+    "./arena": "./src/arena.ts",
+    "./behavior": "./src/behavior.ts",
+    "./hierarchy": "./src/hierarchy.ts",
+    "./math": "./src/math.ts",
+    "./spatial": "./src/spatial.ts",
+    "./rng": "./src/rng.ts",
+    "./input": "./src/input.ts",
+    "./loop": "./src/loop.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@periberri/net": "workspace:*",
+    "@periberri/hal": "workspace:*"
+  }
+}

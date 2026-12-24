@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '../../app/src/theme.css';
+@source '../../app/src';
+
+@layer base {
+  :root {
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    background-color: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #111111;
+    line-height: 1.6;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: rgba(14, 165, 233, 0.16);
+    color: #111111;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-selected-row {
+  background-color: var(--studio-row-selected-bg);
+  box-shadow: var(--studio-row-selected-shadow);
+}
+
+.studio-popover {
+  background-color: var(--studio-elevated);
+  box-shadow: var(--studio-popover-shadow);
+}
+
+.tok-plain {
+  color: #24292f;
+}
+.tok-comment {
+  color: #8c959f;
+}
+.tok-keyword {
+  color: #cf222e;
+}
+.tok-type {
+  color: #0550ae;
+}
+.tok-string {
+  color: #0a3069;
+}
+.tok-number {
+  color: #0550ae;
+}
+.tok-directive {
+  color: #c2410c;
+}
+.tok-tag {
+  color: #0284c7;
+}
+.tok-attr {
+  color: #6639ba;
+}
+.tok-meta {
+  color: #8c959f;
+}
+.tok-punct {
+  color: #57606a;
+}

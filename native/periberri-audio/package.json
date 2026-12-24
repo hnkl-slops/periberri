@@ -1,0 +1,204 @@
+{
+  "name": "@periberri/audio-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./perry/index.ts"
+  },
+  "perry": {
+    "nativeLibrary": {
+      "abiVersion": "0.5",
+      "functions": [
+        {
+          "name": "periberri_audio_decode",
+          "params": [
+            "buffer+len",
+            "u32"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_audio_decoded_frames",
+          "params": [
+            "u32"
+          ],
+          "returns": "f64"
+        },
+        {
+          "name": "periberri_audio_take_decoded",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_open",
+          "params": [
+            "u32"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_audio_mixer_close",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_check_output",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_add_clip",
+          "params": [
+            "buffer+len",
+            "buffer+len",
+            "u32"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_audio_mixer_remove_clip",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_set_master_gain",
+          "params": [
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_set_bus_gain",
+          "params": [
+            "u32",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_speaker_level",
+          "params": [
+            "u32"
+          ],
+          "returns": "f64"
+        },
+        {
+          "name": "periberri_audio_mixer_set_room",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_set_distance_model",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_set_ears",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_play_stream",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_audio_mixer_fade_stream",
+          "params": [
+            "u32",
+            "f64",
+            "f64",
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_play_placed",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_audio_mixer_update_placed",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_stop_placed",
+          "params": [
+            "u32",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_audio_mixer_take_ended",
+          "params": [],
+          "returns": "u32"
+        }
+      ],
+      "targets": {
+        "macos": {
+          "crate": "perry",
+          "lib": "libperiberri_audio_perry.a",
+          "cargo_features": [],
+          "frameworks": [
+            "AudioToolbox",
+            "AudioUnit",
+            "CoreAudio",
+            "CoreFoundation",
+            "Foundation"
+          ]
+        },
+        "ios": {
+          "crate": "perry",
+          "lib": "libperiberri_audio_perry.a",
+          "cargo_features": [],
+          "frameworks": [
+            "AudioToolbox",
+            "AVFAudio",
+            "CoreAudio",
+            "CoreFoundation",
+            "Foundation"
+          ]
+        },
+        "windows": {
+          "crate": "perry",
+          "lib": "periberri_audio_perry.lib",
+          "cargo_features": [],
+          "libs": [
+            "ole32"
+          ]
+        },
+        "linux": {
+          "crate": "perry",
+          "lib": "libperiberri_audio_perry.a",
+          "cargo_features": [],
+          "libs": [
+            "asound"
+          ]
+        }
+      }
+    }
+  }
+}

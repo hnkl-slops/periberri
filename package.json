@@ -1,0 +1,28 @@
+{
+  "name": "periberri-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p pkgs/app/tsconfig.json --noEmit && tsc -p pkgs/website/tsconfig.json --noEmit && tsc -p pkgs/net/src/cloudflare/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:rust": "cargo check --manifest-path native/Cargo.toml --workspace",
+    "test:rust": "cargo test --manifest-path native/Cargo.toml --workspace",
+    "studio:dev": "pnpm --filter @periberri/app dev",
+    "studio:build": "pnpm --filter @periberri/app build",
+    "studio:tauri": "pnpm --filter @periberri/app tauri:dev",
+    "studio:tauri:build": "pnpm --filter @periberri/app tauri:build",
+    "website:dev": "pnpm --filter @periberri/website dev",
+    "website:build": "pnpm --filter @periberri/website build",
+    "pub:publish": "./scripts/publish-public.sh",
+    "pub:pull": "./scripts/pull-public.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "pkgs/fetch/src/**/*.ts",
+    "pkgs/hal/src/**/*.ts",
+    "pkgs/core/src/**/*.ts",
+    "pkgs/net/src/**/*.ts",
+    "pkgs/asset/src/**/*.ts",
+    "pkgs/builder/src/**/*.ts",
+    "pkgs/dialogue/src/**/*.ts",
+    "pkgs/render/src/**/*.ts",
+    "pkgs/gui/src/**/*.ts",
+    "pkgs/gui/src/**/*.tsx",
+    "pkgs/level/src/**/*.ts",
+    "pkgs/ai/src/**/*.ts",
+    "pkgs/novel/src/**/*.ts",
+    "pkgs/novel/src/**/*.tsx",
+    "pkgs/audio/src/**/*.ts",
+    "pkgs/platform/src/**/*.ts",
+    "pkgs/addons-gltf/src/**/*.ts",
+    "pkgs/addons-vrm/src/**/*.ts",
+    "pkgs/testing/src/**/*.ts",
+    "pkgs/testing/src/**/*.tsx",
+    "pkgs/app/scripts/nativeDevtools/**/*.ts",
+    "pkgs/app/scripts/nativeDevtools/**/*.tsx",
+    "pkgs/app/scripts/nativeTitleBar/**/*.ts",
+    "pkgs/app/scripts/nativeTitleBar/**/*.tsx",
+    "examples/**/*.ts",
+    "examples/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "dist", "pkgs/app/src", "pkgs/website", "pkgs/net/src/cloudflare"]
+}

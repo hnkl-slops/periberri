@@ -1,0 +1,52 @@
+[package]
+name = "periberri-fetch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PeriBerri Engine HTTP requests and WebSocket connections for native games"
+
+[lib]
+name = "periberri_fetch"
+
+[features]
+default = []
+# Used by PerryTS builds via `perry/`.
+fetch-native = [
+  "dep:async-compression",
+  "dep:base64",
+  "dep:cookie_store",
+  "dep:data-url",
+  "dep:futures-util",
+  "dep:http-body-util",
+  "dep:http-cache-semantics",
+  "dep:hyper",
+  "dep:hyper-rustls",
+  "dep:hyper-util",
+  "dep:psl",
+  "dep:rustls",
+  "dep:sha2",
+  "dep:tokio",
+  "dep:tokio-util",
+  "dep:tungstenite",
+  "dep:url",
+]
+
+[dependencies]
+# Without zstd, whose C library the runtime of Perry already contains.
+async-compression = { version = "0.4", optional = true, features = ["brotli", "gzip", "tokio", "zlib"] }
+base64 = { version = "0.22", optional = true }
+cookie_store = { version = "0.22", optional = true, default-features = false, features = ["preserve_order"] }
+data-url = { version = "0.3", optional = true }
+futures-util = { version = "0.3", optional = true, default-features = false }
+http-body-util = { version = "0.1", optional = true }
+http-cache-semantics = { version = "3", optional = true, default-features = false }
+hyper = { version = "1", optional = true, features = ["client", "http1", "http2"] }
+hyper-rustls = { version = "0.27", optional = true, default-features = false, features = ["aws-lc-rs", "http1", "http2", "tls12", "webpki-roots"] }
+hyper-util = { version = "0.1", optional = true, features = ["client-legacy", "http1", "http2", "tokio"] }
+psl = { version = "2", optional = true }
+rustls = { version = "0.23", optional = true, default-features = false, features = ["aws_lc_rs"] }
+sha2 = { version = "0.10", optional = true }
+tokio = { version = "1", optional = true, features = ["macros", "net", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", optional = true, features = ["io"] }
+tungstenite = { version = "0.28", optional = true, features = ["rustls-tls-webpki-roots"] }
+url = { version = "2", optional = true }

@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2025", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "@periberri/gui",
+    "paths": {
+      "@periberri/fetch": ["./pkgs/fetch/src/index.ts"],
+      "@periberri/hal": ["./pkgs/hal/src/index.ts"],
+      "@periberri/hal/*": ["./pkgs/hal/src/*"],
+      "@periberri/core": ["./pkgs/core/src/index.ts"],
+      "@periberri/core/*": ["./pkgs/core/src/*.ts"],
+      "@periberri/net": ["./pkgs/net/src/index.ts"],
+      "@periberri/asset": ["./pkgs/asset/src/index.ts"],
+      "@periberri/builder": ["./pkgs/builder/src/index.ts"],
+      "@periberri/builder/*": ["./pkgs/builder/src/*.ts"],
+      "@periberri/dialogue": ["./pkgs/dialogue/src/index.ts"],
+      "@periberri/dialogue/lsp": ["./pkgs/dialogue/src/lsp/index.ts"],
+      "@periberri/render": ["./pkgs/render/src/index.ts"],
+      "@periberri/gui": ["./pkgs/gui/src/index.ts"],
+      "@periberri/gui/jsx-runtime": ["./pkgs/gui/src/jsx-runtime.ts"],
+      "@periberri/gui/jsx-dev-runtime": ["./pkgs/gui/src/jsx-runtime.ts"],
+      "@periberri/level": ["./pkgs/level/src/index.ts"],
+      "@periberri/ai": ["./pkgs/ai/src/index.ts"],
+      "@periberri/novel": ["./pkgs/novel/src/index.ts"],
+      "@periberri/audio": ["./pkgs/audio/src/index.ts"],
+      "@periberri/platform": ["./pkgs/platform/src/index.ts"],
+      "@periberri/addons-gltf": ["./pkgs/addons-gltf/src/index.ts"],
+      "@periberri/addons-vrm": ["./pkgs/addons-vrm/src/index.ts"],
+      "@periberri/testing": ["./pkgs/testing/src/index.ts"]
+    }
+  }
+}

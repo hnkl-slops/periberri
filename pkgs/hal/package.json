@@ -1,0 +1,14 @@
+{
+  "name": "@periberri/hal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./web": "./src/web/index.ts",
+    "./native": "./src/native/index.ts"
+  },
+  "dependencies": {
+    "@periberri/fetch": "workspace:*"
+  }
+}

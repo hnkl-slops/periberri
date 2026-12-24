@@ -1,0 +1,308 @@
+{
+  "name": "@periberri/wgpu-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./perry/index.ts"
+  },
+  "perry": {
+    "nativeLibrary": {
+      "abiVersion": "0.5",
+      "functions": [
+        {
+          "name": "periberri_window_open",
+          "params": [
+            "u32",
+            "u32",
+            "f64",
+            "u32",
+            "f64",
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_window_pump",
+          "params": [
+            "f64"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_window_metrics",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_window_set_title",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_window_set_fullscreen",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_window_is_fullscreen",
+          "params": [],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_window_set_title_bar",
+          "params": [
+            "u32",
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_window_title_bar",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_window_close",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_input_snapshot",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_input_keys",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_input_events",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_input_touches",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_input_set_pointer_lock",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_input_set_text_input",
+          "params": [
+            "u32",
+            "f64",
+            "f64",
+            "f64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_preferred_format",
+          "params": [],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_create_buffer",
+          "params": [
+            "f64",
+            "u32"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_write_buffer",
+          "params": [
+            "u32",
+            "f64",
+            "buffer+len"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_destroy_buffer",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_create_texture",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_write_texture",
+          "params": [
+            "u32",
+            "buffer+len",
+            "u32",
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_destroy_texture",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_create_sampler",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_destroy_sampler",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_create_shader",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_create_bind_group_layout",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_create_pipeline",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_create_bind_group",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_destroy_bind_group",
+          "params": [
+            "u32"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_acquire",
+          "params": [],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_submit",
+          "params": [
+            "buffer+len"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_draw_over_window",
+          "params": [
+            "u32"
+          ],
+          "returns": "u32"
+        },
+        {
+          "name": "periberri_gpu_present",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "periberri_gpu_resize",
+          "params": [
+            "u32",
+            "u32"
+          ],
+          "returns": "void"
+        }
+      ],
+      "targets": {
+        "macos": {
+          "crate": "perry",
+          "lib": "libperiberri_wgpu_perry.a",
+          "cargo_features": [],
+          "frameworks": [
+            "AppKit",
+            "Metal",
+            "QuartzCore",
+            "CoreGraphics",
+            "CoreFoundation",
+            "Foundation",
+            "Carbon",
+            "CoreVideo",
+            "IOKit"
+          ]
+        },
+        "ios": {
+          "crate": "perry",
+          "lib": "libperiberri_wgpu_perry.a",
+          "cargo_features": [],
+          "frameworks": [
+            "UIKit",
+            "Metal",
+            "QuartzCore",
+            "CoreGraphics",
+            "CoreFoundation",
+            "Foundation"
+          ]
+        },
+        "windows": {
+          "crate": "perry",
+          "lib": "periberri_wgpu_perry.lib",
+          "cargo_features": [],
+          "libs": [
+            "crypt32",
+            "imm32"
+          ]
+        },
+        "linux": {
+          "crate": "perry",
+          "lib": "libperiberri_wgpu_perry.a",
+          "cargo_features": []
+        }
+      }
+    }
+  }
+}
