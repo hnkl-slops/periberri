@@ -145,3 +145,7 @@ pnpm website:dev
 ```
 
 [CLAUDE.md](./CLAUDE.md) explains how the code is organized and the conventions it follows.
+
+## License
+
+[MIT](./LICENSE). `pkgs/addons-vrm` follows parts of [`@pixiv/three-vrm`](https://github.com/pixiv/three-vrm), which has [its own notice](./pkgs/addons-vrm/LICENSE-three-vrm).
